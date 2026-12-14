@@ -1,0 +1,22 @@
+name: MailTester Ninja Email Verification
+description: Check one authorized release or support address and distinguish rejected, accepted and uncertain results.
+author: MailTester Ninja
+branding:
+  icon: mail
+  color: red
+inputs:
+  email:
+    description: One email address to verify. Use a GitHub Actions secret for a private address.
+    required: true
+  key:
+    description: Optional MailTester Ninja API key from GitHub Actions secrets. Defaults to the keyless tier.
+    required: false
+    default: free
+outputs:
+  code:
+    description: ok, ko or mb for a completed check. Empty on service or input errors.
+  status:
+    description: accepted, rejected, uncertain, invalid_input, configuration_error, rate_limited or unavailable.
+runs:
+  using: node24
+  main: index.js
